@@ -79,6 +79,8 @@ async function mockSellerShop(page: Page): Promise<void> {
   await page.route("**/api/v1/sellers/seller-1/reviews", (route) =>
     route.fulfill({ json: [review] }),
   );
+  // 로그인한 셀러샵은 내 차단 목록을 읽는다. 목이 없으면 실제 API가 가짜 세션에 401 INVALID_SESSION을 돌려줘 세션이 지워진다.
+  await page.route("**/api/v1/chat/social/blocks", (route) => route.fulfill({ json: [] }));
 }
 
 test.describe("후기 신뢰 흐름", () => {
